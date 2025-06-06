@@ -9,16 +9,22 @@ docker pull ros
 
 To start the container, `docker run` is used. <code>-d</code> demonisizes the running container, <code>-v dir_on_host:dir_in_container</code> links a directory or file from the host into the container.
 
-To enable graphical output form the container
+To enable graphical output form the container ([source](https://gist.github.com/janert/e1d8e6ae74a8c94173ef35fa356ce2da))
 - on host
   - `xhost +local:`
+  - `docker run --net host -v /tmp/.X11-unix:/tmp/.X11-unix ...` will link all conserns about authority from host to container
 - in container
   - `export DISPLAY=:0`
+
+`docker run` will start the container and stop the container after finishing the process with id=1. So either a container gets started and in- and ouput are immidiately connected to the calling shell:
+
+`docker run --net host -rm -it -v /tmp/.X11-unix:/tmp/.X11-unix -v "/home/andre/docker/.ros:/root/.ros/" ros.ad7:latest bash`
 
  
 <code></code>
 
 docker run --net host -d -v /tmp/.X11-unix:/tmp/.X11-unix -v "/home/andre/docker/.ros:/root/.ros/" ros.ad7:latest  tail -f /etc/hosts
+
 
 {{code|docker pull ros2}}
 hi
