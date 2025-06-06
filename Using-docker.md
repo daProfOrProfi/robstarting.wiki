@@ -32,7 +32,7 @@ docker run --net host -d -v /tmp/.X11-unix:/tmp/.X11-unix -v "/home/andre/docker
 
 `tail -f /etc/hosts` will ensure that the process with id 1 doesn't stop too soon ...
 
-If using a laptop where network connection changes from time to time, the container need
+If using a laptop where network connection changes from time to time, the container need ([source](https://github.com/moby/moby/issues/46199))
   - the build in docker dns: `--dns=127.0.0.53`
   - or use a dns service on the host.
 
