@@ -1,4 +1,4 @@
 =This will be the place to document ROB2 projects=
 
 ==[[Installation]]==
-==[[OsAdminEtTool|OS administration and tools]]==
+==[[OS-administration-and-tools|OS administration and tools]]==
