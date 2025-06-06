@@ -29,7 +29,10 @@ To run the container in background (daemon):
 ```
 docker run --net host -d -v /tmp/.X11-unix:/tmp/.X11-unix -v "/home/andre/docker/.ros:/root/.ros/" ros.ad7:latest  tail -f /etc/hosts
 ```
- 
+
+`tail -f /etc/hosts` will ensure that the process with id 1 doesn't stop too soon ...
+
+
 <code></code>
 
 
