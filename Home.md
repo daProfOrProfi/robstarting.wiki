@@ -18,12 +18,20 @@ To enable graphical output form the container ([source](https://gist.github.com/
 
 `docker run` will start the container and stop the container after finishing the process with id=1. So either a container gets started and in- and ouput are immidiately connected to the calling shell:
 
-`docker run --net host -rm -it -v /tmp/.X11-unix:/tmp/.X11-unix -v "/home/andre/docker/.ros:/root/.ros/" ros.ad7:latest bash`
+```
+docker run --net host -rm -it -v /tmp/.X11-unix:/tmp/.X11-unix -v "/home/andre/docker/.ros:/root/.ros/" ros.ad7:latest bash
+```
 
+`-rm` removes the container after finishing the bash, `-it` attaches the stdio streams to the calling bash and makes the container interactive.
+
+To run the container in background (daemon):
+
+```
+docker run --net host -d -v /tmp/.X11-unix:/tmp/.X11-unix -v "/home/andre/docker/.ros:/root/.ros/" ros.ad7:latest  tail -f /etc/hosts
+```
  
 <code></code>
 
-docker run --net host -d -v /tmp/.X11-unix:/tmp/.X11-unix -v "/home/andre/docker/.ros:/root/.ros/" ros.ad7:latest  tail -f /etc/hosts
 
 
 {{code|docker pull ros2}}
