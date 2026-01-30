@@ -1,4 +1,5 @@
 =This will be the place to document ROB2 projects=
 
+==[[Hardware]]==
 ==[[Installation]]==
 ==[[OS-administration-and-tools|OS administration and tools]]==
